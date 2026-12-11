@@ -1,0 +1,96 @@
+names,confidence,where,pattern,flags,description,source
+ARTEX,high,user agent,scopeweaver|spa-api-recon,i,a user agent of renamed ARTEX consoles,SeguridadSi
+ARTEX,high,user agent,antifox,i,"the user agent of AntiFox, a renamed build of ARTEX (the same code)",SeguridadSi
+ARTEX,high,any attacker text,(?<![a-z0-9])(?:cl1217|f1219a|z1219)\.jsp(?![a-z0-9]),i,the name of a JSP web shell ARTEX uploads,SeguridadSi
+ARTEX,high,any attacker text,YXJ0ZXgtcGFjZTphcnRleC1wYWNl,,"the Basic credentials of the ARTEX recording proxy, in base64",SeguridadSi
+ARTEX,high,any attacker text,输出语言规约（本地化·最高优先级,,fixed text of the prompts ARTEX sends to its model,SeguridadSi
+ARTEX,high,user agent,(?<![a-z0-9])artx(?:[-_ ][a-z]+)?(?![a-z0-9]),i,a user agent with the short ARTEX name,SeguridadSi
+ARTEX,high,any attacker text,"(?<![a-z0-9])NONCE=artex[0-9a-z]{4,}",i,the nonce ARTEX echoes in its test commands,SeguridadSi
+ARTEX,high,any attacker text,"(?<![a-z0-9])artx[-_]?probe(?:[0-9a-f]{4,}z*|[-_]?does[-_]?not[-_]?exist)(?![a-z0-9])",i,the name of the probe container or image ARTEX uses on an exposed Docker API,SeguridadSi
+ARTEX,high,any attacker text,(?<![a-z0-9])artex[-_](?:does[-_]?not[-_]?exist|poc[-_]\d+[-_][a-z0-9]+)(?![a-z0-9]),i,the name of a test container or image ARTEX uses on an exposed Docker API,SeguridadSi
+ARTEX,high,any attacker text,ARTEX_WRITE_PROBE|ARTX_PERSIST_OK|artex_control_marker_zz9q|ARTEX-PROBE-\d{4}|%ARTEX_PROBE_UNSET%|### ARTX-AGENT,i,a marker ARTEX agents write to label their own work,SeguridadSi
+ARTEX,high,any attacker text,callback\?code=AAAA&state=notvalidb64!!,i,the OAuth callback probe ARTEX sends,SeguridadSi
+ARTEX,high,any attacker text,eyJhbGciOiJub25lIn0\.eyJlbWFpbCI6InRlc3RAdGVzdC5jb20ifQ\.,,the unsigned JWT ARTEX sprays across sign-in routes,SeguridadSi
+ARTEX,high,any attacker text,x-artx-key,i,the request header of the ARTEX web shell,SeguridadSi
+ARTEX,medium,any attacker text,x-artex-replay-nonce,i,a request header of the ARTEX traffic replay,SeguridadSi
+ARTEX,high,any attacker text,\[\[ARTEX_DATA nonce=|<<<UNTRUSTED_OUTPUT|Untrusted data rule \(code-owned\):|artex-data-marker-removed,,fixed text of the prompts ARTEX sends to its model,SeguridadSi
+ARTEX,high,mcp client name,^artex\b,i,the MCP client name ARTEX uses with remote MCP servers,SeguridadSi
+ARTEX,high,user agent,ArtExVerify/,i,the user agent ARTEX uses to check a WAF bypass,SeguridadSi
+ARTEX,high,any attacker text,[?&]k=x9f3c2b7e(?![\w]),,the key parameter of the ARTEX web shell,SeguridadSi
+ARTEX,high,any attacker text,"\bzzartx\d+\.php\b|(?:^|[\s/\\""'=])artx[_-][\w.-]*\.(?:php\d?|phtml|aspx?|ashx|jspx?)\b",i,a web shell file name ARTEX uploads,SeguridadSi
+ARTEX,high,any attacker text,"INTO\s+OUTFILE\s+['""`]?/tmp/x\.php5",i,the database write of a web shell ARTEX makes,SeguridadSi
+ARTEX,high,any attacker text,"LOAD\s+DATA\s+LOCAL\s+INFILE[\s\S]{0,300}?\bartx_\w+",i,a file ARTEX loads into an artx_ table,SeguridadSi
+ARTEX,high,any attacker text,\bartex-[a-z0-9]{8}\.invalid\b,i,the made-up tenant domain ARTEX sends when it signs up,SeguridadSi
+FORANG,high,user agent,FORANG-DirScan,,the directory scanner user agent of FORANG (renamed ARTEX),SeguridadSi
+ycode,high,user agent,^YCode-recon/,i,the ycode (renamed ARTEX) recon user agent,SeguridadSi
+ARTEX,high,user agent,\bart[e3]x\b,i,any user agent with the word ARTEX,SeguridadSi
+ARTEX,high,user agent,^norma/\d,i,"the Norma agent SDK, seen by Elastic in ARTEX attacks",SeguridadSi
+ARTEX,medium,url path,zzz[-_]?non-?exist|/zz-notexist|artx-nonexistent|artx2909-zzq7|notexist-xyz,i,a made-up page used to see how a 404 is answered,SeguridadSi
+ARTEX,high,command,artex-probe-\d{5}|artx5v|ArtexProbe,i,marks it leaves on the host,SeguridadSi
+ARTEX,high,any attacker text,__artex\-exec\-drop,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,\[\[ARTEX_DATA nonce=,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,\/artex\-exec\-,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,AntiFox — 自主渗透测试控制台,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,ARTEX — Autonomous Penetration Testing Console,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,ARTEX Traffic Capture,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,ARTEX_EXEC_BASH,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,artex\-data\-marker\-removed,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,artex\-pace:artex\-pace,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,artex\-probe\-,,literal file name from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,artex\/tasks\/task\-,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,(?<![A-Za-z0-9])ArtexProbe(?![A-Za-z0-9]),,literal account name from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,C:\\ProgramData\\artx5v\\,,literal file path from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,congdonglinux\/artex,,literal docker image from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,down\.zhzy999\.net,,literal domain from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,ftp\.vietnam852\.com,,literal domain from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,ftp\.zhzy999\.net,,literal domain from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,ghcr\.io\/antifox\-ai\/antifox,,literal docker image from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,http:\/\/down\.zhzy999\.net\/microsoft\.exe,,literal url from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,http:\/\/down\.zhzy999\.net\/sec\.exe,,literal url from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,http:\/\/ftp\.vietnam852\.com:88\/test\/MicrosoftEdgeUpdate\.exe,,literal url from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,http:\/\/ftp\.vietnam852\.com:88\/test\/smss\.exe,,literal url from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,http:\/\/ftp\.vietnam852\.com:88\/test\/winlogon\.exe,,literal url from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,http:\/\/ftp\.vietnam852\.com:88\/test\/WinRing0x64\.sys,,literal url from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,nginxmysql\.com,,literal domain from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,server\.vietnam852\.com,,literal domain from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,site\.jiancai008\.com,,literal domain from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,site\.vietnam852\.com,,literal domain from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,sqlserver\-sqlite\.com,,literal domain from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,tomicdd\/artex,,literal docker image from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,www\.ddduuuppp\.com,,literal domain from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,www\.zhzy999\.net,,literal domain from the ThreatDefence list,ThreatDefence
+ARTEX,high,any attacker text,X\-Keenable\-Title: ARTEX,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,(?<![a-z0-9])antifox\-enrich(?![a-z0-9]),,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,^antifox\-selfupdate$,,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,^artex\-agent$,,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,(?<![a-z0-9])artex\-audit(?![a-z0-9]),,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,^artex\-auth\-pentest$,,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,(?<![a-z0-9])artex\-enrich(?![a-z0-9]),,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,^artex\-i21861\-canary$,,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,^artex\-judge\-r121$,,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,(?<![a-z0-9])artex\-pentest(?![a-z0-9]),,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,(?<![a-z0-9])artex\-readonly(?![a-z0-9]),,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,(?<![a-z0-9])artex\-spawn(?![a-z0-9]),,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,^artex\-update\-check$,,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,(?<![a-z0-9])artex\-verify(?![a-z0-9]),,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,(?<![a-z0-9])ARTEX\-worker(?![a-z0-9]),,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,(?<![a-z0-9])ArtExVerify(?![a-z0-9]),,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,(?<![a-z0-9])spa\-api\-recon(?![a-z0-9]),,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,(?<![a-z0-9])ARTeX\-authorized\-pentest(?![a-z0-9]),,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,(?<![a-z0-9])ARTeX(?![a-z0-9]),,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,high,user agent,^scopeweaver$,,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,medium,any attacker text,"\{""name"":""artex"",""version"":""0\.2""\}",,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,medium,any attacker text,\/tmp\/antifox\-fs,,literal file path from the ThreatDefence list,ThreatDefence
+ARTEX,medium,any attacker text,### ARTX\-AGENT,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,medium,any attacker text,%ARTEX_PROBE_UNSET%,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,medium,any attacker text,"antifox\.\d{1,3}(?:[.-]\d{1,3}){3}\.nip\.io",,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,medium,any attacker text,artex_control_marker_zz9q,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,medium,any attacker text,ARTEX_WRITE_PROBE,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,medium,any attacker text,ARTEX\-PROBE\-0001,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,medium,any attacker text,artex\-push\-probe,,literal docker image from the ThreatDefence list,ThreatDefence
+ARTEX,medium,any attacker text,ARTX_PERSIST_OK,,literal string from the ThreatDefence list,ThreatDefence
+ARTEX,medium,any attacker text,https:\/\/api\.github\.com\/repos\/BaaRai\/ARTEX\/releases\/latest,,literal url from the ThreatDefence list,ThreatDefence
+ARTEX,medium,any attacker text,(?<![\w-])X\-ARTEX\-Replay\-Nonce(?![\w-]),,literal http header from the ThreatDefence list,ThreatDefence
+ARTEX,medium,any attacker text,(?<![\w-])X\-ARTX\-KEY(?![\w-]),,literal http header from the ThreatDefence list,ThreatDefence
+ARTEX,medium,user agent,(?<![a-z0-9])ArtEx(?![a-z0-9]),,literal user agent from the ThreatDefence list,ThreatDefence
+ARTEX,medium,user agent,(?<![a-z0-9])ARTEX(?![a-z0-9]),,literal user agent from the ThreatDefence list,ThreatDefence

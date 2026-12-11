@@ -1,0 +1,15 @@
+topic,behaviour,source
+Console,Listens on port 8787 (also 8788),ThreatDefence
+404 test,Requests a made-up page before probing paths,Wiz / MalwareMustDie
+Swarm,Several sessions request the same path within seconds,SeguridadSi
+Exposed repositories,Uses git-dumper,SeguridadSi
+SSH,"Types commands at the pace of an agent, not of a person",SeguridadSi
+Identity,Password spray with 3 s or less between attempts (B3),MalwareMustDie MMD-072-2026
+Cloud,Retries after 20 to 120 s and reads Key Vault (B4),MalwareMustDie MMD-072-2026
+Cloud,An app elevates itself and plants credentials in other apps (B6),MalwareMustDie MMD-072-2026
+Docker,Creates a container named artxprobe<hex> and runs: sh -c id; hostname; echo NONCE=artex…,SeguridadSi honeypots
+Docker,"Asks for containers and images it knows do not exist (artex-does-not-exist, artxprobe-doesnotexist)",SeguridadSi honeypots
+Docker,"Mounts the host disk and searches it for AI provider keys, .env files, /etc/shadow and SSH keys",SeguridadSi honeypots
+Variants,"AntiFox, ScopeWeaver, FORANG, ycode (月落), Pojun, RuoJi6, Bob Research Labs, Guanlan SEC",GitGuardian / ThreatDefence
+Unmarked variant,Pojun removed spa-api-recon and leaves no mark of its own in requests; its console can still be recognised (SID 3800086),GitGuardian / ThreatDefence
+Not an indicator,"TLS and SSH fingerprints belong to the library it uses, not to ARTEX. JA4 cipher hash 1d37bd780c83 is the OpenSSL 3.5 default list",SeguridadSi

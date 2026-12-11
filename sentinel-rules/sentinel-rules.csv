@@ -1,0 +1,65 @@
+rule,tables,detects,source,kql
+ARTEX B3: password spray at machine pace,SigninLogs,"20 or more accounts from one IP in 10 minutes, with a median gap of 3 s or less between attempts","MalwareMustDie MMD-072-2026, adapted by SeguridadSi","// MalwareMustDie.org ARTEX misuse detection pack, k03 (B3), adapted by SeguridadSi | License: DRL 1.1 | TLP:CLEAR
+// Author : malwaremustdie.org - @unixfreaxjp | https://github.com/unixfreaxjp/malwaremustdie/tree/master/etc/artex-stix-osquery-sigma-kql-snort-suricata-yara
+let MinAccounts = 20;
+let MaxMedianGapSec = 3.0;
+SigninLogs
+| where ResultType in (""50126"", ""50053"", ""50055"", ""50057"")
+| summarize Times = make_list(TimeGenerated, 100000), Accounts = dcount(UserPrincipalName),
+            UAs = dcount(UserAgent), UASet = make_set(UserAgent, 20), Fails = count()
+            by IPAddress, bin(TimeGenerated, 10m)
+| where Accounts >= MinAccounts
+| mv-apply T = Times to typeof(datetime) on (
+    order by T asc
+    | extend Gap = datetime_diff('millisecond', T, prev(T)) / 1000.0
+    | summarize MedianGapSec = percentile(Gap, 50))
+| where MedianGapSec <= MaxMedianGapSec
+| extend AlertTitle = strcat(""[ARTEX-T2 BEHAVIOR] Password spray from "", IPAddress),
+         Escalation = iff(IPAddress in (""144.172.64.99"", ""38.244.50.120""), ""T1 - known ARTEX infrastructure"", """")
+| project TimeGenerated, IPAddress, Accounts, Fails, MedianGapSec, UAs, UASet, AlertTitle, Escalation"
+ARTEX B4: cloud retry followed by Key Vault access,"AzureActivity, AzureDiagnostics","Retries a failed call after 20 to 120 s, succeeds and reads secrets","MalwareMustDie MMD-072-2026, adapted by SeguridadSi","// MalwareMustDie.org ARTEX misuse detection pack, k04 (B4), adapted by SeguridadSi | License: DRL 1.1 | TLP:CLEAR
+// Author : malwaremustdie.org - @unixfreaxjp | https://github.com/unixfreaxjp/malwaremustdie/tree/master/etc/artex-stix-osquery-sigma-kql-snort-suricata-yara
+let Fails = AzureActivity
+    | where ActivityStatusValue in~ (""Failure"", ""Failed"")
+    | where tostring(parse_json(Claims).appid) != """" or Caller matches regex @""^[0-9a-f-]{36}$""
+    | project FailTime = TimeGenerated, Caller, OperationNameValue, ResourceId = _ResourceId;
+let Succ = AzureActivity
+    | where ActivityStatusValue in~ (""Success"", ""Succeeded"")
+    | project SuccTime = TimeGenerated, Caller, OperationNameValue;
+let Retries = Fails
+    | join kind=inner Succ on Caller, OperationNameValue
+    | extend DeltaSec = datetime_diff('second', SuccTime, FailTime)
+    | where DeltaSec between (20 .. 120)
+    | summarize RetryCount = count(), Ops = make_set(OperationNameValue, 20), FirstRetry = min(FailTime) by Caller;
+let KV = AzureDiagnostics
+    | where ResourceProvider == ""MICROSOFT.KEYVAULT"" and OperationName in~ (""SecretGet"", ""SecretList"", ""KeyGet"", ""CertificateGet"")
+    | extend Caller = tostring(column_ifexists(""identity_claim_appid_g"", column_ifexists(""identity_claim_appid_s"", """")))
+    | summarize KVOps = count(), Vaults = make_set(Resource, 20), FirstKV = min(TimeGenerated) by Caller;
+Retries
+| join kind=inner KV on Caller
+| where FirstKV between (FirstRetry .. (FirstRetry + 30m))
+| extend AlertTitle = strcat(""[ARTEX-T2 BEHAVIOR] Agentic retry then Key Vault access by "", Caller)"
+ARTEX B6: app that elevates itself and plants credentials,AuditLogs,An app gives itself a privileged role and adds credentials to other apps within 30 minutes,"MalwareMustDie MMD-072-2026, adapted by SeguridadSi","// MalwareMustDie.org ARTEX misuse detection pack, k11 (B6), adapted by SeguridadSi | License: DRL 1.1 | TLP:CLEAR
+// Author : malwaremustdie.org - @unixfreaxjp | https://github.com/unixfreaxjp/malwaremustdie/tree/master/etc/artex-stix-osquery-sigma-kql-snort-suricata-yara
+let PrivRoles = dynamic([""Global Administrator"", ""Exchange Administrator"", ""Privileged Role Administrator"",
+                         ""Application Administrator"", ""Cloud Application Administrator""]);
+let RoleAdds = AuditLogs
+    | where OperationName in~ (""Add member to role"", ""Add eligible member to role"")
+    | extend SpId = tostring(InitiatedBy.app.servicePrincipalId), SpName = tostring(InitiatedBy.app.displayName)
+    | where isnotempty(SpId)
+    | mv-expand T = TargetResources
+    | extend Role = tostring(parse_json(tostring(T.modifiedProperties))[1].newValue)
+    | where Role has_any (PrivRoles)
+    | project RoleTime = TimeGenerated, SpId, SpName, Role;
+let CredAdds = AuditLogs
+    | where OperationName in~ (""Add service principal credentials"", ""Update application - Certificates and secrets management"")
+    | extend SpId = tostring(InitiatedBy.app.servicePrincipalId)
+    | where isnotempty(SpId)
+    | mv-expand T = TargetResources
+    | project CredTime = TimeGenerated, SpId, TargetApp = tostring(T.displayName), TargetId = tostring(T.id);
+RoleAdds
+| join kind=inner CredAdds on SpId
+| where CredTime between (RoleTime .. (RoleTime + 30m))
+| summarize RoleTime = min(RoleTime), Roles = make_set(Role, 5), TargetsPlanted = make_set(TargetApp, 20) by SpId, SpName
+| extend AlertTitle = strcat(""[ARTEX-T1 CONFIRMED] "", SpName, "" self-escalated and planted credentials on "", array_length(TargetsPlanted), "" app(s)""),
+         Guidance = ""Disable (do not delete) the service principal; remove the planted credentials (check expiry dates, e.g. 2028); remove the role."""
