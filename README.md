@@ -2,7 +2,7 @@
 
 Indicators, detection rules and first-hand observations of **ARTEX**, an autonomous penetration testing framework driven by AI agents that is being used in real attacks, and of its renamed builds (AntiFox, ScopeWeaver, FORANG, ycode and others).
 
-It brings together what SeguridadSi has seen on its own honeypots and what other teams have published, with the source of every row.
+It brings together what [SeguridadSi](https://www.seguridadsi.com) has seen on its own [Sugardaddy](https://sugardaddy.seguridadsi.com) honeypots and what other teams have published, with the source of every row.
 
 Snapshot of 2026-12-11.
 
@@ -28,11 +28,16 @@ CSV files are UTF-8, comma separated, with a header row.
 - **Check confidence.** `low` and `unrated` rows are for hunting, not for blocking.
 - **Azure app ids are legitimate applications.** Read the note in [indicators](indicators/).
 
+## Who is behind this
+
+- **[SeguridadSi](https://www.seguridadsi.com)**: cybersecurity training and services for companies.
+- **[Sugardaddy](https://sugardaddy.seguridadsi.com)**: the deception and honeypot platform by SeguridadSi that recorded the [detections](detections/) in this repository. It has a free Community edition.
+
 ## Sources and licences
 
 | Source | Licence |
 |---|---|
-| SeguridadSi: honeypot observations, own signatures and text | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [SeguridadSi](https://www.seguridadsi.com): honeypot observations, own signatures and text | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [ThreatDefence, agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections), commit `b82d006` | [MIT](licenses/threatdefence-MIT.txt) |
 | [MalwareMustDie MMD-072-2026](https://github.com/unixfreaxjp/malwaremustdie/tree/master/etc/artex-stix-osquery-sigma-kql-snort-suricata-yara), by MalwareMustDie.org - @unixfreaxjp | [Detection Rule License 1.1](licenses/malwaremustdie-DRL-1.1.txt) |
 | [Cisco Talos, ARTEX and beyond](https://github.com/Cisco-Talos/IOCs/blob/main/2026/11/artex-and-beyond.txt) | [CC0 1.0](licenses/cisco-talos-CC0-1.0.txt) |
